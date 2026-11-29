@@ -1,16 +1,14 @@
 package com.library.seatmgmt.controller;
 
 import com.library.seatmgmt.dao.BookingDAO;
-import com.library.seatmgmt.dao.FloorDAO;
-import com.library.seatmgmt.dao.SeatDAO;
 import com.library.seatmgmt.dao.impl.BookingDAOImpl;
-import com.library.seatmgmt.dao.impl.FloorDAOImpl;
-import com.library.seatmgmt.dao.impl.SeatDAOImpl;
 import com.library.seatmgmt.exception.InvalidBookingException;
 import com.library.seatmgmt.model.Booking;
+import com.library.seatmgmt.model.Floor;
 import com.library.seatmgmt.model.User;
 import com.library.seatmgmt.model.enums.BookingStatus;
 import com.library.seatmgmt.service.BookingService;
+import com.library.seatmgmt.service.SeatService;
 import com.library.seatmgmt.util.LoggerUtil;
 import com.library.seatmgmt.util.SessionContext;
 import javafx.beans.property.SimpleStringProperty;
@@ -18,7 +16,9 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 /**
@@ -46,10 +46,9 @@ public class StudentDashboardController {
     @FXML private TableColumn<Booking, String> colTime;
     @FXML private TableColumn<Booking, String> colStatus;
 
-    private final FloorDAO floorDAO = new FloorDAOImpl();
-    private final SeatDAO seatDAO = new SeatDAOImpl();
     private final BookingDAO bookingDAO = new BookingDAOImpl();
     private final BookingService bookingService = new BookingService();
+    private final SeatService seatService = new SeatService();
 
     private Booking nextActiveBooking = null;
 
@@ -91,11 +90,11 @@ public class StudentDashboardController {
     @FXML
     public void loadDashboardData() {
         try {
-            int totalFloors = floorDAO.countTotalFloors();
-            int total = seatDAO.countTotalSeats();
-            int occupied = bookingDAO.countByStatus(BookingStatus.OCCUPIED);
-            int reserved = bookingDAO.countByStatus(BookingStatus.RESERVED);
-            int available = Math.max(0, total - occupied - reserved);
+            List<Floor> summary = seatService.getFloorOccupancySummary(LocalDate.now(), LocalTime.MIN, LocalTime.MAX);
+            int totalFloors = summary.size();
+            int total = summary.stream().mapToInt(Floor::getTotalSeats).sum();
+            int occupied = summary.stream().mapToInt(Floor::getOccupiedSeats).sum();
+            int available = summary.stream().mapToInt(Floor::getAvailableSeats).sum();
 
             lblTotalSeats.setText(String.valueOf(total));
             lblTotalFloorsSub.setText("Across " + totalFloors + " floors (20 seats/floor)");

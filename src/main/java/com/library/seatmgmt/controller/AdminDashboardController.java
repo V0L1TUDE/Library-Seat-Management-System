@@ -1,11 +1,9 @@
 package com.library.seatmgmt.controller;
 
 import com.library.seatmgmt.dao.BookingDAO;
-import com.library.seatmgmt.dao.FloorDAO;
 import com.library.seatmgmt.dao.SeatDAO;
 import com.library.seatmgmt.dao.UserDAO;
 import com.library.seatmgmt.dao.impl.BookingDAOImpl;
-import com.library.seatmgmt.dao.impl.FloorDAOImpl;
 import com.library.seatmgmt.dao.impl.SeatDAOImpl;
 import com.library.seatmgmt.dao.impl.UserDAOImpl;
 import com.library.seatmgmt.exception.InvalidBookingException;
@@ -79,7 +77,6 @@ public class AdminDashboardController {
     @FXML private TableColumn<Booking, String> colBkTime;
     @FXML private TableColumn<Booking, String> colBkStatus;
 
-    private final FloorDAO floorDAO = new FloorDAOImpl();
     private final SeatDAO seatDAO = new SeatDAOImpl();
     private final BookingDAO bookingDAO = new BookingDAOImpl();
     private final UserDAO userDAO = new UserDAOImpl();
@@ -146,11 +143,12 @@ public class AdminDashboardController {
     @FXML
     public void loadAdminData() {
         try {
-            int totalFloors = floorDAO.countTotalFloors();
-            int totalSeats = seatDAO.countTotalSeats();
-            int occupied = bookingDAO.countByStatus(BookingStatus.OCCUPIED);
-            int reserved = bookingDAO.countByStatus(BookingStatus.RESERVED);
-            int available = Math.max(0, totalSeats - occupied - reserved);
+            List<Floor> summary = seatService.getFloorOccupancySummary(LocalDate.now(), LocalTime.MIN, LocalTime.MAX);
+            int totalFloors = summary.size();
+            int totalSeats = summary.stream().mapToInt(Floor::getTotalSeats).sum();
+            int available = summary.stream().mapToInt(Floor::getAvailableSeats).sum();
+            int reserved = summary.stream().mapToInt(Floor::getReservedSeats).sum();
+            int occupied = summary.stream().mapToInt(Floor::getOccupiedSeats).sum();
             int students = userDAO.countTotalStudents();
 
             lblAdminTotalFloors.setText(String.valueOf(totalFloors));
@@ -180,7 +178,6 @@ public class AdminDashboardController {
             cmbAdminBookingFloor.setItems(floorFilterList);
             cmbAdminBookingFloor.setValue(prevBkFloor != null && floorFilterList.contains(prevBkFloor) ? prevBkFloor : ALL_FLOORS_OPTION);
 
-            List<Floor> summary = seatService.getFloorOccupancySummary(LocalDate.now(), LocalTime.MIN, LocalTime.MAX);
             tblFloorSummary.setItems(FXCollections.observableArrayList(summary));
 
             refreshSeatsTable();

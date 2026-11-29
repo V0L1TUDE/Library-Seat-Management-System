@@ -56,12 +56,12 @@
                     <Separator orientation="VERTICAL"/>
                     <VBox spacing="2">
                         <Label text="Library Floor" styleClass="text-muted"/>
-                        <Label fx:id="lblNextFloorName" text="--" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblNextFloorName" text="--" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -color-text-main;"/>
                     </VBox>
                     <Separator orientation="VERTICAL"/>
                     <VBox spacing="2">
                         <Label text="Scheduled Time" styleClass="text-muted"/>
-                        <Label fx:id="lblNextTimeSlot" text="--" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblNextTimeSlot" text="--" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -color-text-main;"/>
                     </VBox>
                 </HBox>
 

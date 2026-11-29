@@ -47,17 +47,21 @@ public final class InMemoryDataStore {
         String defaultHash = PasswordUtil.hashPassword("password123");
 
         // 1. Seed Users
-        Admin admin = new Admin(1, "admin", defaultHash, "Dr. Sarah Jenkins", "admin@library.edu",
+        Admin admin = new Admin(1, "admin", defaultHash, "Mr. Divij Misra", "admin@library.edu",
                 LocalDateTime.now(), "Library Administration");
         users.put(1, admin);
 
-        Student student1 = new Student(2, "student1", defaultHash, "Alex Rivera", "alex@student.edu",
-                LocalDateTime.now(), "STU-2024-001", "Computer Science", "555-0101");
+        Student student1 = new Student(2, "student1", defaultHash, "Arjan Singh Sawhney", "arjan@student.edu",
+                LocalDateTime.now(), "1024170074", "Computer Science", "555-0101");
         users.put(2, student1);
 
-        Student student2 = new Student(3, "student2", defaultHash, "Emily Chen", "emily@student.edu",
-                LocalDateTime.now(), "STU-2024-002", "Electrical Engineering", "555-0102");
+        Student student2 = new Student(3, "student2", defaultHash, "Arnav Chachra", "arnav@student.edu",
+                LocalDateTime.now(), "1024170073", "Computer Science", "555-0102");
         users.put(3, student2);
+
+        Student student3 = new Student(4, "student3", defaultHash, "Parth Singh", "parth@student.edu",
+                LocalDateTime.now(), "1024170086", "Computer Science", "555-0103");
+        users.put(4, student3);
 
         // 2. Seed 4 Independent Floors (20 seats per floor = 80 seats)
         Floor f1 = new Floor(1, "Ground Floor — Section 1", 0,
@@ -89,8 +93,8 @@ public final class InMemoryDataStore {
         // 4. Seed sample booking for student1
         Booking demoBooking = new Booking(101, 2, 1, LocalDate.now().plusDays(1), LocalTime.of(10, 0), LocalTime.of(12, 0),
                 BookingStatus.RESERVED, null, null, LocalDateTime.now(), LocalDateTime.now());
-        demoBooking.setStudentName("Alex Rivera");
-        demoBooking.setStudentIdNumber("STU-2024-001");
+        demoBooking.setStudentName("Arjan Singh Sawhney");
+        demoBooking.setStudentIdNumber("1024170074");
         demoBooking.setSeatNumber("S-01");
         demoBooking.setFloorId(1);
         demoBooking.setFloorName(f1.getFloorName());

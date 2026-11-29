@@ -38,6 +38,10 @@
 }
 
 /* ----------------- TYPOGRAPHY ----------------- */
+.label {
+    -fx-text-fill: -color-text-main;
+}
+
 .text-display {
     -fx-font-size: 22px;
     -fx-font-weight: bold;

@@ -125,9 +125,10 @@ DELIMITER ;
 -- 8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0
 
 INSERT IGNORE INTO users (username, password_hash, full_name, email, role, student_id_number, department, phone) VALUES
-('admin', '8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0', 'Dr. Sarah Jenkins', 'admin@library.edu', 'ADMIN', NULL, 'Library Administration', '555-0100'),
-('student1', '8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0', 'Alex Rivera', 'alex@student.edu', 'STUDENT', 'STU-2024-001', 'Computer Science', '555-0101'),
-('student2', '8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0', 'Emily Chen', 'emily@student.edu', 'STUDENT', 'STU-2024-002', 'Electrical Engineering', '555-0102');
+('admin', '8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0', 'Mr. Divij Misra', 'admin@library.edu', 'ADMIN', NULL, 'Library Administration', '555-0100'),
+('student1', '8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0', 'Arjan Singh Sawhney', 'arjan@student.edu', 'STUDENT', '1024170074', 'Computer Science', '555-0101'),
+('student2', '8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0', 'Arnav Chachra', 'arnav@student.edu', 'STUDENT', '1024170073', 'Computer Science', '555-0102'),
+('student3', '8681faffa94ded79aae8812af199a8c2311441d8d4ea18da868b88651de0c5d0', 'Parth Singh', 'parth@student.edu', 'STUDENT', '1024170086', 'Computer Science', '555-0103');
 
 -- Insert 4 Floors (Trigger automatically creates 20 seats per floor = 80 seats total)
 INSERT IGNORE INTO floors (floor_name, floor_number, description) VALUES

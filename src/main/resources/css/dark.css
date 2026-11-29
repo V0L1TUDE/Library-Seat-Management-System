@@ -529,6 +529,14 @@
     -fx-border-color: transparent;
 }
 
+.chart-pie-label {
+    -fx-fill: -color-text-main;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: -color-text-muted;
+}
+
 .chart-legend {
     -fx-background-color: transparent;
 }

@@ -15,6 +15,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -59,8 +60,19 @@ public class MainController {
                 btnNavAdmin.setVisible(false);
                 btnNavAdmin.setManaged(false);
             } else if (user.isAdmin()) {
+                btnNavDashboard.setVisible(false);
+                btnNavDashboard.setManaged(false);
                 btnNavMyBookings.setVisible(false);
                 btnNavMyBookings.setManaged(false);
+
+                // Order Admin sidebar: Floor & Seat Admin -> Reports & Analytics -> Floor Seat Map (lowest)
+                if (btnNavSeatMap.getParent() instanceof VBox navBox) {
+                    int insertAt = navBox.getChildren().indexOf(btnNavSeatMap);
+                    if (insertAt >= 0) {
+                        navBox.getChildren().removeAll(btnNavAdmin, btnNavReports, btnNavSeatMap);
+                        navBox.getChildren().addAll(insertAt, java.util.List.of(btnNavAdmin, btnNavReports, btnNavSeatMap));
+                    }
+                }
             }
         }
 
@@ -70,8 +82,12 @@ public class MainController {
         // Update Theme Button label
         updateThemeButtonLabel();
 
-        // Load Default Dashboard view
-        showDashboard();
+        // Load Default view based on role
+        if (user != null && user.isAdmin()) {
+            showAdminView();
+        } else {
+            showDashboard();
+        }
     }
 
     @FXML
