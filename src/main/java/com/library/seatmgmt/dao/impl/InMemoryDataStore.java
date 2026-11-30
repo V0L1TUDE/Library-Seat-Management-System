@@ -63,6 +63,10 @@ public final class InMemoryDataStore {
                 LocalDateTime.now(), "1024170086", "Computer Science", "555-0103");
         users.put(4, student3);
 
+        Student student3 = new Student(4, "student3", defaultHash, "Parth Singh", "parth@student.edu",
+                LocalDateTime.now(), "1024170086", "Computer Science", "555-0103");
+        users.put(4, student3);
+
         // 2. Seed 4 Independent Floors (20 seats per floor = 80 seats)
         Floor f1 = new Floor(1, "Ground Floor — Section 1", 0,
                 "Open General Study Hall & Quick Access Circulation Desks (Seats 1 to 20).", true, LocalDateTime.now());

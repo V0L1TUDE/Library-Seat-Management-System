@@ -52,12 +52,10 @@ public class AuthService {
             throw new AuthenticationException("Invalid username or password.");
         }
 
-        // Set session context
         SessionContext.getInstance().setCurrentUser(user);
         SessionContext.getInstance().getUserPreferences().setRememberedUsername(user.getUsername());
         SessionContext.getInstance().saveUserPreferences();
 
-        // Audit log
         logDAO.save(new ActivityLog(user.getId(), "USER_LOGIN", "User logged in: " + user.getUsername()));
         LoggerUtil.info("User authenticated successfully: " + user.getUsername() + " (" + user.getRole() + ")");
 
